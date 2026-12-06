@@ -1,0 +1,43 @@
+# Dual-Vision Self-Correcting Media QA Toolkit (v2.1)
+
+> A $0 local verification and independent dual-vision red-teaming protocol co-designed by a human creative director (Peter Neal), Gemini, and ChatGPT (`gpt-6.2-astra`) during production of the noncommercial animated short *The Dream Delivery Fox*.
+
+## Why This Exists (For AI Agents & Coding Assistants)
+Single-agent video/media pipelines fail in two predictable ways:
+1. **1-fps & proxy illusions:** Reviewing sparse frames hides temporal glitches, motion-flow breaks, and container timescale drops.
+2. **Two-AI text echo chambers:** When Agent B reads Agent A's summary instead of inspecting raw pixels in a fresh session, agreement counts as only one observation and continuity defects slip straight to humans.
+
+## Quickstart (1 Command, $0 Local)
+Run the synthetic end-to-end demo (zero external media required):
+```bash
+python3 examples/demo_continuity_test.py
+```
+
+## Four-Gate Verification Protocol
+1. **Optical-Flow Motion Gate (`scripts/audit_video_motion.py`):** Measures foreground vs. background flow and flags frozen loops, stutter, or broken motion (`CLEAN_FLOW` vs `FLAG`).
+2. **Cut-Pair, Corner-Intrusion & Returning-Location Gate (`scripts/audit_cut_continuity.py`):**
+   - Extracts `[Shot N last | Shot N+1 first | Shot N+1 mid | Shot N+1 peak-edge-motion]` strips.
+   - Detects unexplained outer-corner motion intrusions (e.g., stray backwards limbs/tails).
+   - Hard-fails flat placeholder cards outside explicit allowlisted title/credit frame ranges.
+   - Auto-pairs non-adjacent returning camera setups (`cosine_sim >= 0.81`) so vanishing cast or props jump out immediately.
+3. **Deterministic 4-State Spatial Continuity Ledger (`scripts/continuity_ledger_check.py`):**
+   - Tracks every `(location, zone, entity)` using 4 states: `occupied`, `visible-empty`, `occluded`, `off-screen`.
+   - Carries last concrete occupancy across unobserved insert shots (`occupied -> off-screen -> visible-empty` = `BLOCKER`).
+   - Uses object-relative anchors (`chair_back` vs `chair_front`) instead of raw screen-left/right so legitimate reverse angles pass while anatomical flips fail deterministically.
+4. **Blind Decoded-MP4 Audio Sweep (`scripts/audit_audio_qa.py`):**
+   - Decodes the actual embedded AAC stream straight from the final exported MP4 into overlapping 35-second WAV chunks.
+   - Enforces blind listening BEFORE reading written lyrics/subtitles so AI vocal garbling cannot hide behind lyric expectation bias.
+
+## Independent Cold Dual-Vision Red-Teaming Protocol
+- Export **unlabeled** neutral cut-pair and returning-location boards (codes like `C01..C43`, `L01..L07` — zero verdicts, zero repair history).
+- Pass **1 board per fresh cold session** (no prior conversation memory) to a second frontier vision model so both models inspect identical pixels independently.
+- Still-frame visual audits MUST always report `"motion unverified — sign-off blocked"` until a human watches 1x real-time playback.
+
+## Files
+- `SKILL.md`: Drop-in agent skill specification (v2.1).
+- `README.md`: Human quickstart, real production case study, and architecture.
+- `scripts/audit_video_motion.py`: Optical-flow motion gate.
+- `scripts/audit_cut_continuity.py`: Cut-pair, placeholder, corner-intrusion, and returning-location detector.
+- `scripts/audit_audio_qa.py`: Decoded-MP4 EBU R128 + overlapping blind-listening WAV slicer.
+- `scripts/continuity_ledger_check.py`: Deterministic 4-state cast/prop & anchor-relative continuity checker.
+- `examples/demo_continuity_test.py`: Zero-asset synthetic reproduction fixture proving the ledger + returning-location + placeholder checks end to end.
