@@ -1,0 +1,1 @@
+# Zero-Asset Reproducible Demo - Run `python3 examples/demo_continuity_test.py` from the repository root to verify the deterministic 4-state continuity ledger and returning-location pairing end to end.
