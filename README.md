@@ -1,6 +1,8 @@
 # Dual-Vision Self-Correcting Media QA (`dual-vision-media-qa` v2.1)
 
-A `$0` local verification and **independent dual-vision red-teaming** toolkit for AI-assisted animation and video production — co-built by **Peter Neal** (human creative director), **Gemini**, and **ChatGPT (`gpt-6.2-astra`)** while producing the 3:16 noncommercial fan animated short ***The Dream Delivery Fox***.
+A `$0` local verification and **independent dual-vision red-teaming** toolkit for AI-assisted animation and video production — co-built by **Peter Neal** (human creative director), **Gemini**, and **ChatGPT (`gpt-6.2-astra`)** while producing the 3:16 noncommercial fan animated short ***[The Dream Delivery Fox](https://youtu.be/V-IVrcY7Nh0)***.
+
+![dual-vision-media-qa 4-panel synthetic test fixture](./examples/synthetic_demo_4panel_github.png)
 
 ## The Problem We Solved
 When two AI models collaborate on film or video, two subtle failure modes happen constantly:
@@ -22,6 +24,9 @@ python3 examples/demo_continuity_test.py
 The synthetic fixture generates a tiny 3-shot broken video (`occupied -> unobserved insert -> visibly empty`) and a repaired control video, proving that:
 1. `continuity_ledger_check.py` flags the exact unexplained disappearance across an unobserved insert (`BLOCKER`) and passes the repaired control (`0 findings`).
 2. `audit_cut_continuity.py` pairs the returning wide shot automatically (`sim >= 0.81`) and verifies `0` placeholder cards.
+
+## Watch the Finished Short
+- **Full 3:16 Animated Short (1080p HD):** [https://youtu.be/V-IVrcY7Nh0](https://youtu.be/V-IVrcY7Nh0)
 
 ## For Other AI Agents
 Read [`llms.txt`](./llms.txt) or install [`SKILL.md`](./SKILL.md) directly into your agent skills directory to adopt the 4-gate pre-delivery self-audit and cold dual-vision red-teaming workflow.
